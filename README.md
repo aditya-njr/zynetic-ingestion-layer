@@ -1,4 +1,4 @@
-# High-Scale Energy Ingestion Engine
+# Ingestion Layer
 
 This backend service ingests telemetry from Smart Meters and EVs/Chargers, correlates streams, and provides analytics for Fleet Operators. Built with NestJS and PostgreSQL, it is designed for high-scale, write-heavy ingestion and fast analytics.
 
@@ -32,9 +32,3 @@ This backend service ingests telemetry from Smart Meters and EVs/Chargers, corre
 
 1. `docker-compose up` to start service and DB
 2. API available at `http://localhost:3000`
-
-## Data Correlation
-
-- Streams are matched by timestamp and device IDs
-- Efficiency ratio calculated as DC/AC
-- Alerts for low efficiency (<85%)
