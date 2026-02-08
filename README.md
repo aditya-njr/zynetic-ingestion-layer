@@ -22,11 +22,50 @@ This backend service ingests telemetry from Smart Meters and EVs/Chargers, corre
 - Hot data upsert avoids full table scans for dashboard queries
 - Historical data is append-only for audit and reporting
 
-## Endpoints
+## Endpoints & Examples
 
-- `POST /v1/ingest/meter` — Meter telemetry
-- `POST /v1/ingest/vehicle` — Vehicle telemetry
-- `GET /v1/analytics/performance/:vehicleId` — 24h summary
+### POST /v1/ingest/meter
+
+**Request Body:**
+
+```
+{
+	"meterId": "meter1",
+	"kwhConsumedAc": 100,
+	"voltage": 220,
+	"timestamp": "2026-02-08T21:00:00Z"
+}
+```
+
+### POST /v1/ingest/vehicle
+
+**Request Body:**
+
+```
+{
+	"vehicleId": "vehicle1",
+	"soc": 80,
+	"kwhDeliveredDc": 90,
+	"batteryTemp": 35,
+	"timestamp": "2026-02-08T21:00:00Z"
+}
+```
+
+### GET /v1/analytics/performance/:vehicleId
+
+**Example:**
+`GET /v1/analytics/performance/vehicle1` — 24h summary
+
+**Response:**
+
+```
+{
+	"totalAc": 1000,
+	"totalDc": 850,
+	"efficiency": 0.85,
+	"avgTemp": 32.5
+}
+```
 
 ## Setup
 
